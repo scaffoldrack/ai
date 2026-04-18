@@ -1,0 +1,147 @@
+# scaffoldrack/ai — .gitignore
+#
+# AI stack: Ollama, Open WebUI, later LiteLLM, Qdrant, MCP servers.
+
+# ─────────────────────────────────────────────────────────
+# Docker / container runtime
+# ─────────────────────────────────────────────────────────
+
+# Override compose files (local-only customization)
+docker-compose.override.yml
+docker-compose.override.yaml
+compose.override.yml
+compose.override.yaml
+
+# Volume mount paths (if any compose file mounts ./volumes/*)
+volumes/
+data/
+ollama-data/
+openwebui-data/
+models/
+
+# Keep volume placeholder files if they exist (document the structure)
+!volumes/.gitkeep
+!data/.gitkeep
+
+# ─────────────────────────────────────────────────────────
+# Model files (usually too large for git, even with LFS)
+# ─────────────────────────────────────────────────────────
+
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# ─────────────────────────────────────────────────────────
+# Python (for MCP servers, indexers, tooling)
+# ─────────────────────────────────────────────────────────
+
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# ─────────────────────────────────────────────────────────
+# Workspace
+# ─────────────────────────────────────────────────────────
+tmp/*
+!tmp/.gitkeep
+
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+
+# ─────────────────────────────────────────────────────────
+# Secrets and environment
+# ─────────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+*.crt
+*.cer
+id_rsa
+id_ed25519
+credentials
+credentials.json
+
+# API keys (common filenames)
+*apikey*
+*api_key*
+*api-key*
+openai.key
+anthropic.key
+
+# ─────────────────────────────────────────────────────────
+# OS junk
+# ─────────────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.directory
+.Trash-*
+
+# ─────────────────────────────────────────────────────────
+# Editors and IDEs
+# ─────────────────────────────────────────────────────────
+.vscode/
+*.code-workspace
+.idea/
+*.iml
+*.swp
+*.swo
+*~
+Session.vim
+
+# ─────────────────────────────────────────────────────────
+# Backups and temp files
+# ─────────────────────────────────────────────────────────
+*.bak
+*.backup
+*.old
+*.orig
+*.rej
+
+# ─────────────────────────────────────────────────────────
+# Logs
+# ─────────────────────────────────────────────────────────
+logs/
+*.log
